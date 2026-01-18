@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<form action="" method="post" enctype="multipart/form-data"> {% csrf_token %}
+    {{form.as_p}}
+    Siz rostan ham delete qilmoqchimisz
+    <a href="{% url 'index'%}">Yoq</a>
+    <button type="submit">Xa</button>
+</form>
+
+{%endblock content %}

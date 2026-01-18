@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.template.defaultfilters import first
+from django.views.generic import CreateView,UpdateView,DeleteView
 
 from .models import *
 from user.models import *
@@ -74,3 +75,24 @@ def deteil(request,id):
         "p":xizmatlar,
     }
     return render(request, 'deteil.html',context=malumot)
+
+
+class XizmatlarCreate(CreateView):
+    model = Xizmatlar
+    template_name = 'crud/create.html'
+    success_url = '/'
+    fields = '__all__'
+
+
+class XizmatlarUpdate(UpdateView):
+    model = Xizmatlar
+    template_name = 'crud/update.html'
+    success_url = '/'
+    fields = '__all__'
+
+
+class XizmatlarDelete(DeleteView):
+    model = Xizmatlar
+    template_name = 'crud/delete.html'
+    success_url = '/'
+    fields = '__all__'

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+Siz rostdan ham logout qilmoqchimisz?
+<a href="{% url 'index' %}">Yoq</a>
+<form action="" method="post"> {% csrf_token %}
+    <Button type="submit">Xa</Button>
+</form>
+
+</body>
+</html>
+{% endblock content  %}

@@ -125,8 +125,9 @@
             {% endif %}
 
             <div class="detail-buttons">
-                <a href="{% url 'index' %}" class="btn-home">Home</a>
                 <a href="#" class="btn-buy">Sotib olish </a>
+                <a href="{% url 'delete' p.id %}" class="btn-home">O'chirish</a>
+                <a href="{% url 'update' p.id %}">O'zgartirish</a>
             </div>
         </div>
 

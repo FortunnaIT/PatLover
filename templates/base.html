@@ -75,7 +75,11 @@
                         <p class="m-0">8.00AM - 9.00PM</p>
                     </div>
                     <div class="d-inline-flex flex-column text-center px-3 border-right">
-                        <h6>Email Us</h6>
+                       {% if request.user.is_authenticated %}
+                        <a href="{% url 'profile' %}"><h6>Profile</h6></a>
+                        {% else %}
+                        <a href="{% url 'register' %}"><h6>Sing Up</h6></a>
+                        {% endif %}
                         <p class="m-0">info@example.com</p>
                     </div>
                     <div class="d-inline-flex flex-column text-center pl-3">
@@ -114,7 +118,11 @@
                     </div>
                     <a href="{% url 'contact' %}" class="nav-item nav-link">Contact</a>
                 </div>
-                <a href="" class="btn btn-lg btn-primary px-3 d-none d-lg-block">Get Quote</a>
+                {% if request.user.is_authenticated%}
+                <a href="{% url 'logout' %}" class="btn btn-lg btn-primary px-3 d-none d-lg-block">Royhatdan O'tish</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-lg btn-primary px-3 d-none d-lg-block">Royhatdan O'tish</a>
+                {% endif %}
             </div>
         </nav>
     </div>
